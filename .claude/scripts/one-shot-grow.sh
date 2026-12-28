@@ -269,10 +269,10 @@ copy() {
   elif [ -e data/config.json ]; then printf 'EXISTS\tdata/config.json\n'
   else
     mkdir -p data
-    node -e '
+    node - "$OS/config.js" data/config.json <<'NODE' || { printf 'FAILED\tdata/config.json\tconfig.js could not be read by Node\n'; rc=1; }
       const fs = require("fs"), vm = require("vm");
       const sb = { window: {} }; sb.globalThis = sb; vm.createContext(sb);
-      vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), sb, { filename: "config.js", timeout: 2000 });
+      vm.runInContext(fs.readFileSync(process.argv[2], "utf8"), sb, { filename: "config.js", timeout: 2000 });
       const C = sb.window.CONFIG;
       if (!C || typeof C !== "object") { console.error("config.js sets no window.CONFIG"); process.exit(5); }
       const four = ["value", "min", "max", "step"];
@@ -287,9 +287,9 @@ copy() {
         if (slider(v)) n++;
         return "  " + JSON.stringify(k) + ": " + body + (i < keys.length - 1 ? "," : "");
       });
-      fs.writeFileSync(process.argv[2], "{\n" + lines.join("\n") + "\n}\n");
+      fs.writeFileSync(process.argv[3], "{\n" + lines.join("\n") + "\n}\n");
       process.stdout.write("config\t" + keys.length + "\t" + n + "\n");
-    ' "$OS/config.js" data/config.json || { printf 'FAILED\tdata/config.json\tconfig.js could not be read by Node\n'; rc=1; }
+NODE
     [ -f data/config.json ] && printf 'CREATED\tdata/config.json\n'
   fi
   if [ "$HASCFG" = 0 ]; then :

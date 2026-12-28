@@ -58,7 +58,11 @@ _update_check_newer() {
   set -- $a; local a1="${1:-0}" a2="${2:-0}" a3="${3:-0}"
   set -- $b; local b1="${1:-0}" b2="${2:-0}" b3="${3:-0}"
   for i in 1 2 3; do
-    eval "x=\$a$i; y=\$b$i"
+    case "$i" in
+      1) x="$a1" y="$b1" ;;
+      2) x="$a2" y="$b2" ;;
+      3) x="$a3" y="$b3" ;;
+    esac
     case "$x$y" in *[!0-9]*|'') return 1 ;; esac
     [ "$x" -gt "$y" ] && return 0
     [ "$x" -lt "$y" ] && return 1

@@ -68,7 +68,7 @@ response:
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'echo \"Response finished at $(date)\" >> \"$CLAUDE_PROJECT_DIR/production/session-logs/my-stops.log\"'",
+            "command": "echo \"Response finished at $(date)\" >> \"$CLAUDE_PROJECT_DIR/production/session-logs/my-stops.log\"",
             "timeout": 5
           }
         ]

@@ -86,7 +86,7 @@ first screen, after the start key, and after 10 and 30 seconds of play, into
 - **`not_assessed`:** that run could not play (no browser here, or a page that must be served);
   say which and why.
 
-Then `bash .claude/scripts/door-in.sh --after <name> <path>`: it adds `assets/provenance.yaml`
+Then `bash .claude/scripts/door-in.sh --after <name> <path>`: it adds `prototypes/<name>/assets/provenance.yaml`
 (section 7), `evidence/door.md` (the record of where the game came from, with every file's
 hash) and a line in the project's `.gitattributes` that keeps the game's bytes as they are in
 any copy of the project. None of them changes a file the game brought.
@@ -121,7 +121,7 @@ yes, commit what the door added: `git add -- prototypes/<name> .gitattributes` t
 
 ## 7. Where its files came from
 
-Every file brought in is listed in `assets/provenance.yaml` with its `sha256` and `origin:
+Every file brought in is listed in `prototypes/<name>/assets/provenance.yaml` with its `sha256` and `origin:
 unknown`. Nobody knows yet whether it was made by a person, an AI or bought, so it stays unknown
 until the person says. When they do ("I made it with Claude", "the music is from a CC0 pack"),
 set those entries' `origin` (`ai` with `tool`, `you`, `cc0`, `licensed`).

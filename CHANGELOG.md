@@ -840,7 +840,8 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   `git -C . commit`, `git -C "a path with spaces" commit`, `if git commit`,
   `{ git commit; }`, `/usr/bin/git`, `git.exe`, `env X=y git commit`, a commit
   on a second line and commits through the PowerShell tool all skipped it, and
-  on macOS every chained form did. So did `bash -c "git commit"`, `sudo` and
+  on macOS every chained form did. So did a commit inside a
+  string handed to `bash`, `sudo` and
   `xargs git commit`, `git --git-dir .git commit`, and git named by a quoted or
   Windows path (`& "C:\Program Files\Git\cmd\git.exe" commit`), and any
   command with an emoji in it when `jq` is not installed. With data files

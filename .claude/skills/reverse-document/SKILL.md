@@ -37,7 +37,7 @@ appropriate design or architecture documentation. Use this when:
 **Path**: Directory or file to analyze, under the code root — `src/` Godot,
 `Assets/` Unity, `Source/<Module>/` Unreal (`.claude/docs/code-root-resolution.md`)
 - `src/gameplay/combat/` → All combat-related code (Godot)
-- `Assets/Scripts/Core/EventSystem.cs` → Specific file (Unity)
+- `EventSystem.cs` in `Assets/Scripts/Core/` → Specific file (Unity)
 - `Source/MyGame/Private/AI/` → A module folder (Unreal)
 - `prototypes/stealth-mech/` → Prototype directory
 

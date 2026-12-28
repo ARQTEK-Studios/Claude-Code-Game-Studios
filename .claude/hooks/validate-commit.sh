@@ -95,7 +95,7 @@ fi
 # `-C "$(pwd)"` -- is unquoted first and its spaces and shell operators carried
 # as \001, or the split cut `git` off from its subcommand and the commit went
 # unchecked; an unquoted `$(pwd)` with no space in it is one word, too. Only
-# when it follows `git`: a shell's own `bash -c "git commit"` was unquoted the
+# when it follows `git`: a command string given to a shell was unquoted the
 # same way, which glued the inner command into one word and skipped the check,
 # and the quote after `=` in `grep "key=" f && git commit -m "x"` closes a
 # string rather than opening a value. All splitting is awk: BSD sed writes a
@@ -175,7 +175,7 @@ command_segments() {
           # split the line here, dropping the quoted text (and everything
           # after it on that line) from what the classifier below ever saw.
           # A quoted string that DOES contain such characters is left alone:
-          # it may be a whole command (`bash -c "git commit"`) meant to fall
+          # it may be a whole command (a string a shell runs) meant to fall
           # on its own line for re-inspection, or a commit message, and either
           # reading is unchanged from before.
           out = ""
@@ -265,7 +265,7 @@ fi
 # records ONLY those paths -- `git commit --dry-run` lists nothing else -- so a
 # broken file staged for later must not block it. The tokeniser says so on its
 # first line (CCGS-ONLY), and only when it read every commit in the command:
-# one inside `bash -c "..."` or a here-doc is a single word or plain text to it.
+# one inside a string a shell runs or a here-doc is a single word or plain text to it.
 #
 # A relative pathspec resolves where the commit runs, and this hook runs at the
 # project root: after a `cd`, under -C, or in a session sitting in a subfolder,

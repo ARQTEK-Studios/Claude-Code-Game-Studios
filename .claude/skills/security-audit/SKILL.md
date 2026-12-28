@@ -180,7 +180,7 @@ this table omits — it is a floor, not a complete set.
 - Are save file paths constructed from user input? (path traversal risk)
 - Are save files checksummed or signed? (tamper detection)
 - Does the game trust numeric values from save files without bounds checking?
-- Are there any eval() or dynamic code execution calls near save loading?
+- Are there any `eval` or other dynamic code execution calls near save loading?
 
 Grep patterns — **check the pinned engine reference before trusting this list**
 (see the API-name warning below): `FileAccess`, `File.open`, `open(`, `load`,
