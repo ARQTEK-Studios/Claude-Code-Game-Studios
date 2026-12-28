@@ -149,7 +149,7 @@ bundles. Unity 6 releases bundle different ones — 1.6.0 in 6000.3.23f1, 1.5.1 
 `version` in `Data/Resources/PackageManager/BuiltInPackages/com.unity.test-framework/package.json`
 under the folder that holds `Unity.exe`.
 
-Create `Assets/Tests/EditMode/EditModeTests.asmdef` — unit tests, no Play Mode:
+Create `EditModeTests.asmdef` in `Assets/Tests/EditMode/` — unit tests, no Play Mode:
 ```json
 {
   "name": "EditModeTests",
@@ -162,13 +162,13 @@ Create `Assets/Tests/EditMode/EditModeTests.asmdef` — unit tests, no Play Mode
 }
 ```
 
-Create `Assets/Tests/PlayMode/PlayModeTests.asmdef` — integration tests in a
+Create `PlayModeTests.asmdef` in `Assets/Tests/PlayMode/` — integration tests in a
 running scene: the same JSON with `"name": "PlayModeTests"` and
 `"includePlatforms": []`.
 
 > **A test assembly cannot see code in the default `Assembly-CSharp`.** An
 > `.asmdef` can reference only other `.asmdef`s. If the game's scripts have no
-> `.asmdef` of their own, ask before creating one (e.g. `Assets/Scripts/Game.asmdef`)
+> `.asmdef` of their own, ask before creating one (e.g. `Game.asmdef` in `Assets/Scripts/`)
 > and add `"Game"` to both test assemblies' `references`. Without it the first
 > test that names a game class fails to compile. Moving scripts into an
 > `.asmdef` changes what they can see, so before creating it:

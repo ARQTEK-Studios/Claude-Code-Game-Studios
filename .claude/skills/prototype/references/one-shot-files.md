@@ -110,7 +110,7 @@ The HUD goes on a 2D canvas or in HTML over the WebGL canvas, in the brief's loo
 
 ## Origin lines and placeholders
 
-Every file in `assets/` and `vendor/` has an entry in `assets/provenance.yaml`; the field names
+Every file in `assets/` and `vendor/` has an entry in `provenance.yaml` in `assets/`; the field names
 are in the file's opening comment. `origin: ai` for a file a generative model made (with `tool`
 and `model`), `code` for one made by code or written as code, such as an SVG or a sprite a script
 baked (with `tool`, and `model` when an AI wrote the code), `cc0` or `licensed` for a download

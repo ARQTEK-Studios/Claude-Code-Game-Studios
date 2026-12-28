@@ -76,7 +76,7 @@ Report all findings with file paths and line numbers. This mode is read-only —
 
 Output a diff of new strings to add to the string table.
 
-Present the diff to the user. Ask: "May I write these new entries to `assets/data/strings/strings-en.json`?"
+Present the diff to the user. Ask: "May I write these new entries to assets/data/strings/strings-en.json?"
 
 If yes, write only the diff (new entries), not a full replacement. Verdict: **COMPLETE** — strings extracted and written.
 
@@ -143,7 +143,7 @@ Read:
 - `design/gdd/` — extract game genre, tone, setting, character names. Read the
   GDDs by section: find the headings you need with the Grep tool (pattern `^#`,
   content mode) and Read those ranges with offset and limit.
-- `assets/data/strings/strings-en.json` — the source string table
+- `strings-en.json` in `assets/data/strings/` — the source string table
 - Any existing lore or narrative documents in `design/narrative/`
 
 Generate `production/localization/translator-brief-[locale]-[date].md`:

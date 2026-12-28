@@ -28,7 +28,7 @@ the only place its test runner compiles them (`.claude/docs/directory-structure.
 | Engine | Helper root |
 |---|---|
 | Godot | `tests/helpers/` |
-| Unity | `Assets/Tests/EditMode/Helpers/` — inside the `EditModeTests` assembly `/test-setup` creates. If PlayMode tests need the same helpers, ask before creating `Assets/Tests/Helpers/TestHelpers.asmdef` and referencing it from both test assemblies. |
+| Unity | `Assets/Tests/EditMode/Helpers/` — inside the `EditModeTests` assembly `/test-setup` creates. If PlayMode tests need the same helpers, ask before creating `TestHelpers.asmdef` in `Assets/Tests/Helpers/` and referencing it from both test assemblies. |
 | Unreal | `Source/<Module>/Private/Tests/Helpers/` |
 
 `tests/helpers/` below means the helper root for the project's engine.
@@ -250,7 +250,7 @@ static func load_scene_and_wait(host: Node, scene_path: String) -> Node:
 
 ### Unity (NUnit / C#)
 
-**Base helper** (`Assets/Tests/EditMode/Helpers/GameAssertions.cs`):
+**Base helper** (`GameAssertions.cs` in `Assets/Tests/EditMode/Helpers/`):
 
 ```csharp
 using NUnit.Framework;
@@ -290,7 +290,7 @@ public static class GameAssertions
 }
 ```
 
-**Factory helper** (`Assets/Tests/EditMode/Helpers/GameFactory.cs`):
+**Factory helper** (`GameFactory.cs` in `Assets/Tests/EditMode/Helpers/`):
 
 ```csharp
 using UnityEngine;

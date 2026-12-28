@@ -242,12 +242,20 @@ PERL_TIMEOUT='
   exit(($st & 127) ? 128 + ($st & 127) : $st >> 8);
 '
 # run_timed SECONDS COMMAND — COMMAND under the timeout tool, output on stdout and stderr.
+# COMMAND is shell text (commands.test may chain with && or set variables), so bash
+# runs it from a file beside the log, removed afterwards. Exits with COMMAND's code,
+# or 126 (did not start) when that file cannot be written.
 run_timed() {
+  local code cmdf="$LOG.cmd"
+  printf '%s\n' "$2" > "$cmdf" || return 126
   case "$TOOL" in
-    timeout|gtimeout) "$TOOL" "$1" bash -c "$2" ;;
-    perl) perl -e "$PERL_TIMEOUT" "$1" bash -c "$2" ;;
-    *) bash -c "$2" ;;
+    timeout|gtimeout) "$TOOL" "$1" bash "$cmdf" ;;
+    perl) perl -e "$PERL_TIMEOUT" "$1" bash "$cmdf" ;;
+    *) bash "$cmdf" ;;
   esac
+  code=$?
+  rm -f "$cmdf"
+  return "$code"
 }
 # is_timeout CODE — whether CODE is the tool's timeout exit: 124 from timeout and
 # gtimeout, 142 (128 + SIGALRM's 14) from the perl alarm.

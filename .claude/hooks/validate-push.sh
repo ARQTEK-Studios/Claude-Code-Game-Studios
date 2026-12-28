@@ -124,7 +124,7 @@ command_segments() {
           # split the line here, dropping the quoted text (and everything
           # after it on that line) from what the classifier below ever saw.
           # A quoted string that DOES contain such characters is left alone:
-          # it may be a whole command (`bash -c "git commit"`) meant to fall
+          # it may be a whole command (a string a shell runs) meant to fall
           # on its own line for re-inspection, or a commit message, and either
           # reading is unchanged from before.
           out = ""
@@ -151,7 +151,7 @@ git_segment() {
 # command. command_segments splits at quotes, which is right for the commit
 # checks (a quoted string may be a whole command) but put quoted text on a line
 # of its own here. Left as written: a quoted git path ("C:/.../git.exe" is the
-# command), the string a shell runs (bash -c "...", eval "..."), here-doc
+# command), the string a shell runs (after its -c option, or after eval), here-doc
 # delimiters and bodies (command_segments drops a body unless a shell reads it).
 # An unclosed quote masks nothing after it.
 mask_quoted() {

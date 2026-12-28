@@ -106,7 +106,7 @@ sets `window.CONFIG` from the data file and loads the tweak panel (`src/dev/tune
 server only. Nothing is written over a file that is there (`EXISTS`).
 
 - **`left` rows:** what it did not carry. A `vendor` file becomes a pinned npm dependency at
-  the version `assets/provenance.yaml` records (`npm install --save-exact <package>@<version>`),
+  the version `prototypes/<name>/assets/provenance.yaml` records (`npm install --save-exact <package>@<version>`),
   imported where the game used it; with no version recorded, copy it into `assets/vendor/`,
   import it, and say so in the handover. A `script` or `label` row: carry that script into
   `src/` as a module imported by `main.js`, in the page's order.
@@ -145,7 +145,7 @@ data tables, and the state and entities where their fields are few. Objects the 
 field by field, kind by kind (a big game's foes, effects and zones), share one alias,
 `type Loose = any` in `src/game/types.ts`: the record names each kind that uses it, as typing
 still to do. Delete `src/main.js` and `src/config.js`,
-point `index.html` at `./src/main.ts`, then `npm run build:single` (it runs `tsc --noEmit`) and:
+point `index.html` at the new entry (`src="./src/main.ts"`), then `npm run build:single` (it runs `tsc --noEmit`) and:
 
 ```bash
 bash .claude/scripts/one-shot-grow.sh replay <name> --as typescript
